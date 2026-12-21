@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10151c">
+  <meta name="description" content="EZT Autohandel in Trierweiler – Fahrzeughandel, An- und Verkauf, Lackierung, Aufbereitung, Reparatur, Reifenwechsel, Klimaservice und Inspektion.">
+  <title>EZT Autohandel | Trierweiler</title>
+  <style>
+    :root{--bg:#10151c;--panel:#1b242e;--panel2:#171f29;--red:#e3313c;--red2:#f0444e;--white:#fff;--muted:#aeb8c5;--border:#303b48}
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth;scroll-padding-top:95px}
+    body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--white);line-height:1.55}
+    a{color:inherit}
+    .container{width:min(1120px,86%);margin:0 auto}
+    header{height:82px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;background:#151c25;position:sticky;top:0;z-index:20;border-bottom:1px solid #ffffff0b}
+    .logo{font-size:23px;font-weight:900;letter-spacing:1px;text-decoration:none;white-space:nowrap}
+    .logo span{color:var(--red)}
+    nav{display:flex;align-items:center;gap:25px}
+    nav a{color:#fff;text-decoration:none;font-size:14px;transition:color .2s}
+    nav a:hover,nav a:focus-visible{color:var(--red2)}
+    .language{background:#242d38;color:#fff;border:1px solid #48515d;padding:10px 12px;border-radius:6px;cursor:pointer;font-size:13px}
+    .language:focus-visible,.menu-toggle:focus-visible,a:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+    .menu-toggle{display:none;background:transparent;color:#fff;border:1px solid #48515d;border-radius:6px;padding:8px 11px;font-size:21px;cursor:pointer}
+    .hero{min-height:610px;display:flex;align-items:center;padding:80px 9%;background:linear-gradient(90deg,rgba(8,13,19,.76) 0%,rgba(8,13,19,.48) 42%,rgba(8,13,19,.14) 100%),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85') center/cover no-repeat}
+    .hero-content{max-width:690px}
+    .tag{color:var(--red2);letter-spacing:3.5px;font-size:12px;font-weight:bold;text-transform:uppercase}
+    h1{font-size:clamp(43px,6.2vw,76px);line-height:1.07;letter-spacing:-1.8px;margin:21px 0}
+    h1 span{color:var(--red)}
+    .hero p{font-size:18px;color:#c5cbd2;line-height:1.8;max-width:610px}
+    .btn{display:inline-block;margin-top:27px;background:var(--red);color:white;text-decoration:none;padding:15px 25px;border-radius:5px;font-weight:bold;border:1px solid var(--red);transition:background .2s,transform .2s}
+    .btn:hover{background:#c92732;transform:translateY(-2px)}
+    .btn.secondary{background:transparent;border-color:#68717c;margin-left:10px}
+    .btn.secondary:hover{background:#ffffff12;border-color:#fff}
+    section{padding:86px 0}
+    .section-inner{width:min(1120px,86%);margin:0 auto}
+    .section-title{font-size:clamp(30px,4vw,40px);margin:12px 0 16px;line-height:1.15;letter-spacing:-.7px}
+    .section-text{color:var(--muted);line-height:1.8;max-width:700px}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+    .card{background:var(--panel);padding:29px 30px 31px;border-radius:9px;border:1px solid var(--border);transition:transform .25s,border-color .25s,box-shadow .25s;min-height:225px}
+    .card:hover{transform:translateY(-5px);border-color:var(--red);box-shadow:0 15px 35px #00000020}
+    .number{color:var(--red);font-size:28px;font-weight:bold;letter-spacing:1px}
+    .card h3{margin:15px 0 10px;font-size:20px}
+    .card p{color:var(--muted);line-height:1.75;font-size:14px}
+    .about{background:var(--panel2)}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about-copy .section-text{max-width:540px}
+    .about img{display:block;width:100%;height:390px;object-fit:cover;border-radius:10px;border:1px solid #ffffff16}
+    .about-points{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px;margin-top:25px;color:#d4dbe2;font-size:14px}
+    .about-points span:before{content:'✓';color:var(--red2);font-weight:bold;margin-right:9px}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px;margin-top:35px}
+    .contact-box{background:var(--panel);padding:29px 30px;border-radius:9px;border:1px solid var(--border)}
+    .contact-box h3{font-size:20px}
+    .contact-box p{color:#b9c3cf;line-height:1.9;margin-top:13px}
+    .contact-box a:not(.btn){color:#fff;text-decoration:none}
+    .contact-box a:not(.btn):hover{text-decoration:underline;color:var(--red2)}
+    .contact-line{display:flex;gap:12px;align-items:flex-start}
+    .contact-icon{color:var(--red2);min-width:20px}
+    .contact-box .btn{margin-top:22px}
+    footer{padding:28px 7%;background:#090e14;color:#8994a1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;font-size:13px}
+    footer a{color:#aeb8c5;text-decoration:none}footer a:hover{color:#fff}
+    .footer-logo{font-weight:900;color:#fff;letter-spacing:.5px}.footer-logo span{color:var(--red)}
+    @media(max-width:850px){header{padding:0 5%}.container,.section-inner{width:90%}nav{gap:15px}nav a{font-size:13px}.hero{padding:70px 7%;min-height:560px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.about-grid{gap:30px}.about img{height:340px}}
+    @media(max-width:650px){header{height:auto;min-height:74px;flex-wrap:wrap;padding:14px 5%;gap:12px}.logo{font-size:21px}.menu-toggle{display:block;margin-left:auto}.header-tools{display:flex;align-items:center;gap:9px}.header-nav{display:none;width:100%;padding:12px 0 4px}.header-nav.open{display:flex;flex-direction:column;align-items:stretch;gap:0}.header-nav a{padding:12px 4px;border-top:1px solid #ffffff12;font-size:14px}.language{padding:9px 10px}.hero{min-height:520px;padding:65px 6%;background-position:62% center}.hero p{font-size:16px}.hero .btn{margin-top:22px}.btn.secondary{margin-left:0;margin-top:12px}section{padding:65px 0}.section-inner{width:88%}.cards,.about-grid,.contact-grid{grid-template-columns:1fr}.card{min-height:0}.about img{height:280px}.about-points{grid-template-columns:1fr 1fr}.contact-box{padding:25px 23px}footer{padding:25px 6%}}
+    @media(max-width:390px){.about-points{grid-template-columns:1fr}.hero h1{font-size:42px}}
+  </style>
+</head>
+<body>
+  <header>
+    <a class="logo" href="#home" aria-label="EZT Autohandel Startseite">EZT<span>.</span> AUTOHANDEL</a>
+    <div class="header-tools">
+      <label class="sr-only" for="language"></label>
+      <select class="language" id="language" aria-label="Sprache wählen">
+        <option value="de">🇩🇪 DE</option>
+        <option value="en">🇬🇧 EN</option>
+        <option value="pl">🇵🇱 PL</option>
+        <option value="ru">🇷🇺 RU</option>
+      </select>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false">☰</button>
+    </div>
+    <nav class="header-nav" id="mainNav" aria-label="Hauptnavigation">
+      <a href="#home" data-t="nav1">Startseite</a>
+      <a href="#services" data-t="nav2">Leistungen</a>
+      <a href="#about" data-t="nav3">Über uns</a>
+      <a href="#contact" data-t="nav4">Kontakt</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="tag" data-t="tag">TRIERWEILER · DEUTSCHLAND</div>
+        <h1 data-t="hero">Fahrzeuge. Service.<br><span>Alles aus einer Hand.</span></h1>
+        <p data-t="intro">Ihr Ansprechpartner rund ums Auto: Fahrzeughandel, An- und Verkauf, Lackierung, Aufbereitung, Reparatur, Reifenwechsel, Klimaservice und Inspektion – persönlich und zuverlässig in Trierweiler.</p>
+        <a href="#contact" class="btn" data-t="cta">Jetzt Kontakt aufnehmen →</a>
+        <a href="#services" class="btn secondary" data-t="more">Unsere Leistungen</a>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-inner">
+        <div class="tag" data-t="sub1">WAS WIR MACHEN</div>
+        <h2 class="section-title" data-t="title1">Unsere Leistungen</h2>
+        <p class="section-text" data-t="text1">Vom Fahrzeughandel bis zur Reparatur: Bei EZT Autohandel erhalten Sie verschiedene Leistungen rund um Ihr Fahrzeug an einem Ort.</p>
+        <div class="cards">
+          <article class="card"><div class="number">01</div><h3 data-t="service1">Fahrzeughandel</h3><p data-t="desc1">Handel mit Fahrzeugen – sprechen Sie uns an, wenn Sie ein Fahrzeug suchen oder anbieten möchten.</p></article>
+          <article class="card"><div class="number">02</div><h3 data-t="service2">An- und Verkauf</h3><p data-t="desc2">Sie möchten Ihr Auto verkaufen oder ein anderes Fahrzeug kaufen? Wir sind Ihr Ansprechpartner.</p></article>
+          <article class="card"><div class="number">03</div><h3 data-t="service3">Lackierung</h3><p data-t="desc3">Lackierarbeiten für ein gepflegtes Erscheinungsbild und die optische Instandsetzung Ihres Fahrzeugs.</p></article>
+          <article class="card"><div class="number">04</div><h3 data-t="service4">Fahrzeugaufbereitung</h3><p data-t="desc4">Wir kümmern uns um die Aufbereitung Ihres Fahrzeugs und lassen Innenraum und Außenbereich wieder gepflegt wirken.</p></article>
+          <article class="card"><div class="number">05</div><h3 data-t="service5">Reparatur</h3><p data-t="desc5">Bei Reparaturbedarf können Sie sich an uns wenden. Wir besprechen Ihr Anliegen gerne persönlich.</p></article>
+          <article class="card"><div class="number">06</div><h3 data-t="service6">Persönliche Beratung</h3><p data-t="desc6">Sie sind unsicher, was Ihr Fahrzeug braucht? Nehmen Sie Kontakt auf – wir sprechen mit Ihnen über die passende Lösung.</p></article>
+          <article class="card"><div class="number">07</div><h3 data-t="service7">Reifenwechsel</h3><p data-t="desc7">Wir wechseln Ihre Reifen passend zur Saison. Vereinbaren Sie einfach einen Termin mit uns.</p></article>
+          <article class="card"><div class="number">08</div><h3 data-t="service8">Klimaservice</h3><p data-t="desc8">Wir kümmern uns um den Service Ihrer Klimaanlage, damit Sie angenehm unterwegs sind.</p></article>
+          <article class="card"><div class="number">09</div><h3 data-t="service9">Inspektion</h3><p data-t="desc9">Bei einer Inspektion prüfen wir wichtige Fahrzeugbereiche und besprechen den nötigen Service mit Ihnen.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="section-inner about-grid">
+        <div class="about-copy">
+          <div class="tag" data-t="sub2">ÜBER DAS UNTERNEHMEN</div>
+          <h2 class="section-title" data-t="aboutTitle">EZT Autohandel –<br>Ihr Partner in Trierweiler</h2>
+          <p class="section-text" data-t="aboutText">Bei EZT Autohandel dreht sich alles um Ihr Fahrzeug. Wir verbinden Fahrzeughandel und An- und Verkauf mit Leistungen rund um Pflege, Lackierung und Reparatur. Unser Ziel ist ein unkomplizierter, persönlicher Kontakt und ein Service, der zu Ihrem Anliegen passt.</p>
+          <div class="about-points"><span data-t="point1">Fahrzeughandel</span><span data-t="point2">An- und Verkauf</span><span data-t="point3">Lackierung & Aufbereitung</span><span data-t="point4">Reparatur</span><span data-t="point5">Reifenwechsel</span><span data-t="point6">Klimaservice</span><span data-t="point7">Inspektion</span></div>
+          <a href="#contact" class="btn" data-t="aboutBtn">Kontaktieren Sie uns →</a>
+        </div>
+        <img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1100&q=85" alt="Einblick in eine Kfz-Werkstatt" loading="lazy">
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-inner">
+        <div class="tag" data-t="sub3">WIR SIND FÜR SIE DA</div>
+        <h2 class="section-title" data-t="contactTitle">Kontakt</h2>
+        <p class="section-text" data-t="contactText">Sie haben Fragen zu unseren Leistungen oder möchten ein Fahrzeug kaufen oder verkaufen? Kontaktieren Sie uns gerne.</p>
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3 data-t="company">EZT-Exporthandel GmbH</h3>
+            <p>
+              <span class="contact-line"><span class="contact-icon">📍</span><span>Roderstraße 9<br>54311 Trierweiler<br><span data-t="country">Deutschland</span></span></span>
+              <span class="contact-line"><span class="contact-icon">☎</span><span><a href="tel:+496519985872">+49 651 9985872</a></span></span>
+              <span class="contact-line"><span class="contact-icon">✉</span><span><a href="mailto:info@eztr.de">info@eztr.de</a></span></span>
+              <span class="contact-line"><span class="contact-icon">⌘</span><span><a href="https://www.eztr.de" target="_blank" rel="noopener noreferrer">www.eztr.de</a></span></span>
+            </p>
+            <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Roderstra%C3%9Fe%209%2054311%20Trierweiler" target="_blank" rel="noopener noreferrer" data-t="map">Route planen →</a>
+          </div>
+          <div class="contact-box">
+            <h3 data-t="writeTitle">Schreiben Sie uns</h3>
+            <p data-t="writeText">Sie möchten mehr erfahren oder haben eine konkrete Anfrage? Wir freuen uns auf Ihre Nachricht.</p>
+            <a class="btn" href="mailto:info@eztr.de" data-t="emailBtn">E-Mail senden →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-logo">EZT<span>.</span> AUTOHANDEL</div>
+    <div>© <span id="year">2026</span> <span data-t="company">EZT-Exporthandel GmbH</span></div>
+    <div><a href="mailto:info@eztr.de" data-t="footerContact">Kontakt</a> &nbsp; | &nbsp; <a href="#home" data-t="top">Nach oben ↑</a></div>
+  </footer>
+
+  <script>
+    const translations = {
+      de: {
+        nav1:"Startseite",nav2:"Leistungen",nav3:"Über uns",nav4:"Kontakt",
+        tag:"TRIERWEILER · DEUTSCHLAND",
+        hero:'Fahrzeuge. Service.<br><span>Alles aus einer Hand.</span>',
+        intro:"Ihr Ansprechpartner rund ums Auto: Fahrzeughandel, An- und Verkauf, Lackierung, Aufbereitung, Reparatur, Reifenwechsel, Klimaservice und Inspektion – persönlich und zuverlässig in Trierweiler.",
+        cta:"Jetzt Kontakt aufnehmen →",more:"Unsere Leistungen",
+        sub1:"WAS WIR MACHEN",title1:"Unsere Leistungen",
+        text1:"Vom Fahrzeughandel bis zur Inspektion: Bei EZT Autohandel erhalten Sie verschiedene Leistungen rund um Ihr Fahrzeug an einem Ort.",
+        service1:"Fahrzeughandel",desc1:"Handel mit Fahrzeugen – sprechen Sie uns an, wenn Sie ein Fahrzeug suchen oder anbieten möchten.",
+        service2:"An- und Verkauf",desc2:"Sie möchten Ihr Auto verkaufen oder ein anderes Fahrzeug kaufen? Wir sind Ihr Ansprechpartner.",
+        service3:"Lackierung",desc3:"Lackierarbeiten für ein gepflegtes Erscheinungsbild und die optische Instandsetzung Ihres Fahrzeugs.",
+        service4:"Fahrzeugaufbereitung",desc4:"Wir kümmern uns um die Aufbereitung Ihres Fahrzeugs und lassen Innenraum und Außenbereich wieder gepflegt wirken.",
+        service5:"Reparatur",desc5:"Bei Reparaturbedarf können Sie sich an uns wenden. Wir besprechen Ihr Anliegen gerne persönlich.",
+        service6:"Persönliche Beratung",desc6:"Sie sind unsicher, was Ihr Fahrzeug braucht? Nehmen Sie Kontakt auf – wir sprechen mit Ihnen über die passende Lösung.",
+        service7:"Reifenwechsel",desc7:"Wir wechseln Ihre Reifen passend zur Saison. Vereinbaren Sie einfach einen Termin mit uns.",
+        service8:"Klimaservice",desc8:"Wir kümmern uns um den Service Ihrer Klimaanlage, damit Sie angenehm unterwegs sind.",
+        service9:"Inspektion",desc9:"Bei einer Inspektion prüfen wir wichtige Fahrzeugbereiche und besprechen den nötigen Service mit Ihnen.",
+        sub2:"ÜBER DAS UNTERNEHMEN",aboutTitle:"EZT Autohandel –<br>Ihr Partner in Trierweiler",
+        aboutText:"Bei EZT Autohandel dreht sich alles um Ihr Fahrzeug. Wir verbinden Fahrzeughandel und An- und Verkauf mit Leistungen rund um Pflege, Lackierung, Reparatur, Reifenwechsel, Klimaservice und Inspektion. Unser Ziel ist ein unkomplizierter, persönlicher Kontakt und ein Service, der zu Ihrem Anliegen passt.",
+        point1:"Fahrzeughandel",point2:"An- und Verkauf",point3:"Lackierung & Aufbereitung",point4:"Reparatur",point5:"Reifenwechsel",point6:"Klimaservice",point7:"Inspektion",aboutBtn:"Kontaktieren Sie uns →",
+        sub3:"WIR SIND FÜR SIE DA",contactTitle:"Kontakt",contactText:"Sie haben Fragen zu unseren Leistungen oder möchten ein Fahrzeug kaufen oder verkaufen? Kontaktieren Sie uns gerne.",
+        company:"EZT-Exporthandel GmbH",country:"Deutschland",map:"Route planen →",writeTitle:"Schreiben Sie uns",writeText:"Sie möchten mehr erfahren oder haben eine konkrete Anfrage? Wir freuen uns auf Ihre Nachricht.",emailBtn:"E-Mail senden →",footerContact:"Kontakt",top:"Nach oben ↑"
+      },
+      en: {
+        nav1:"Home",nav2:"Services",nav3:"About us",nav4:"Contact",
+        tag:"TRIERWEILER · GERMANY",
+        hero:'Vehicles. Service.<br><span>All under one roof.</span>',
+        intro:"Your local contact for all things automotive: vehicle trading, buying and selling, paintwork, detailing, repairs, tyre changes, air conditioning service and vehicle inspections – with personal, reliable service in Trierweiler.",
+        cta:"Contact us →",more:"Our services",
+        sub1:"WHAT WE DO",title1:"Our services",
+        text1:"From vehicle trading to inspections: EZT Autohandel offers a range of services for your vehicle in one place.",
+        service1:"Vehicle trading",desc1:"Vehicle trading. Get in touch if you are looking for a vehicle or would like to offer one for sale.",
+        service2:"Buying & selling",desc2:"Would you like to sell your car or buy another vehicle? We are here to help.",
+        service3:"Paintwork",desc3:"Painting services to refresh your vehicle’s appearance and restore its finish.",
+        service4:"Vehicle detailing",desc4:"We take care of your vehicle’s detailing to give the interior and exterior a clean, cared-for finish.",
+        service5:"Repairs",desc5:"Need a repair? Contact us and we will be happy to discuss your vehicle’s needs with you.",
+        service6:"Personal advice",desc6:"Not sure what your vehicle needs? Get in touch and we can talk through a suitable solution.",
+        service7:"Tyre changes",desc7:"We change your tyres for the season. Simply get in touch to arrange an appointment.",
+        service8:"Air conditioning service",desc8:"We provide servicing for your vehicle’s air conditioning system to help keep you comfortable on the road.",
+        service9:"Vehicle inspections",desc9:"During an inspection, we check key areas of your vehicle and discuss any service needs with you.",
+        sub2:"ABOUT THE COMPANY",aboutTitle:"EZT Autohandel –<br>your partner in Trierweiler",
+        aboutText:"At EZT Autohandel, everything revolves around your vehicle. We combine vehicle trading and buying and selling with services for vehicle care, paintwork, repairs, tyre changes, air conditioning and inspections. Our aim is to offer straightforward, personal communication and service tailored to your needs.",
+        point1:"Vehicle trading",point2:"Buying & selling",point3:"Paintwork & detailing",point4:"Repairs",point5:"Tyre changes",point6:"Air conditioning",point7:"Inspections",aboutBtn:"Contact us →",
+        sub3:"WE ARE HERE FOR YOU",contactTitle:"Contact",contactText:"Have questions about our services, or would you like to buy or sell a vehicle? Feel free to contact us.",
+        company:"EZT-Exporthandel GmbH",country:"Germany",map:"Get directions →",writeTitle:"Write to us",writeText:"Would you like to know more or do you have a specific enquiry? We look forward to hearing from you.",emailBtn:"Send email →",footerContact:"Contact",top:"Back to top ↑"
+      },
+      pl: {
+        nav1:"Strona główna",nav2:"Usługi",nav3:"O nas",nav4:"Kontakt",
+        tag:"TRIERWEILER · NIEMCY",
+        hero:'Samochody. Serwis.<br><span>Wszystko w jednym miejscu.</span>',
+        intro:"Twój lokalny partner w sprawach związanych z samochodami: handel pojazdami, kupno i sprzedaż, lakierowanie, przygotowanie pojazdu, naprawy, wymiana opon, serwis klimatyzacji i przeglądy – osobiście i rzetelnie w Trierweiler.",
+        cta:"Skontaktuj się z nami →",more:"Nasze usługi",
+        sub1:"CZYM SIĘ ZAJMUJEMY",title1:"Nasze usługi",
+        text1:"Od handlu samochodami po przeglądy: EZT Autohandel oferuje różne usługi związane z Twoim pojazdem w jednym miejscu.",
+        service1:"Handel pojazdami",desc1:"Handel samochodami. Skontaktuj się z nami, jeśli szukasz pojazdu lub chcesz zaoferować swój samochód na sprzedaż.",
+        service2:"Kupno i sprzedaż",desc2:"Chcesz sprzedać swój samochód lub kupić inny pojazd? Jesteśmy do Twojej dyspozycji.",
+        service3:"Lakierowanie",desc3:"Usługi lakiernicze, które odświeżą wygląd pojazdu i pomogą przywrócić jego estetykę.",
+        service4:"Przygotowanie pojazdu",desc4:"Zajmujemy się pielęgnacją pojazdu, aby wnętrze i nadwozie znów wyglądały schludnie.",
+        service5:"Naprawy",desc5:"Potrzebujesz naprawy? Skontaktuj się z nami – chętnie omówimy potrzeby Twojego samochodu.",
+        service6:"Indywidualne doradztwo",desc6:"Nie wiesz, czego potrzebuje Twój samochód? Skontaktuj się z nami, a omówimy odpowiednie rozwiązanie.",
+        service7:"Wymiana opon",desc7:"Wymieniamy opony odpowiednio do sezonu. Skontaktuj się z nami, aby umówić termin.",
+        service8:"Serwis klimatyzacji",desc8:"Zajmujemy się serwisem klimatyzacji samochodowej, aby podróż była komfortowa.",
+        service9:"Przeglądy pojazdu",desc9:"Podczas przeglądu sprawdzamy ważne elementy pojazdu i omawiamy potrzebny zakres serwisu.",
+        sub2:"O FIRMIE",aboutTitle:"EZT Autohandel –<br>Twój partner w Trierweiler",
+        aboutText:"W EZT Autohandel zajmujemy się wszystkim, co dotyczy Twojego samochodu. Łączymy handel oraz kupno i sprzedaż pojazdów z usługami pielęgnacji, lakierowania, napraw, wymiany opon, serwisu klimatyzacji i przeglądów. Naszym celem jest prosty, bezpośredni kontakt i obsługa dopasowana do Twoich potrzeb.",
+        point1:"Handel pojazdami",point2:"Kupno i sprzedaż",point3:"Lakierowanie i pielęgnacja",point4:"Naprawy",point5:"Wymiana opon",point6:"Serwis klimatyzacji",point7:"Przeglądy",aboutBtn:"Skontaktuj się z nami →",
+        sub3:"JESTEŚMY DO TWOJEJ DYSPOZYCJI",contactTitle:"Kontakt",contactText:"Masz pytania dotyczące naszych usług lub chcesz kupić albo sprzedać samochód? Skontaktuj się z nami.",
+        company:"EZT-Exporthandel GmbH",country:"Niemcy",map:"Wyznacz trasę →",writeTitle:"Napisz do nas",writeText:"Chcesz dowiedzieć się więcej lub masz konkretne pytanie? Czekamy na Twoją wiadomość.",emailBtn:"Wyślij e-mail →",footerContact:"Kontakt",top:"Do góry ↑"
+      },
+      ru: {
+        nav1:"Главная",nav2:"Услуги",nav3:"О компании",nav4:"Контакты",
+        tag:"ТРИРВАЙЛЕР · ГЕРМАНИЯ",
+        hero:'Автомобили. Сервис.<br><span>Всё в одном месте.</span>',
+        intro:"Ваш надёжный партнёр по всем автомобильным вопросам: торговля автомобилями, покупка и продажа, покраска, уход за автомобилем, ремонт, замена шин, обслуживание кондиционера и техобслуживание в Трирвайлере.",
+        cta:"Связаться с нами →",more:"Наши услуги",
+        sub1:"ЧЕМ МЫ ЗАНИМАЕМСЯ",title1:"Наши услуги",
+        text1:"От торговли автомобилями до технического обслуживания: EZT Autohandel предлагает различные услуги для вашего автомобиля в одном месте.",
+        service1:"Торговля автомобилями",desc1:"Мы занимаемся торговлей автомобилями. Обращайтесь, если вы ищете автомобиль или хотите предложить свой на продажу.",
+        service2:"Покупка и продажа",desc2:"Хотите продать свой автомобиль или купить другой? Мы готовы вам помочь.",
+        service3:"Покраска",desc3:"Малярные работы для обновления внешнего вида автомобиля и восстановления лакокрасочного покрытия.",
+        service4:"Уход за автомобилем",desc4:"Мы позаботимся об уходе за вашим автомобилем, чтобы салон и внешний вид снова были в отличном состоянии.",
+        service5:"Ремонт",desc5:"Нужен ремонт? Свяжитесь с нами, и мы обсудим, что требуется вашему автомобилю.",
+        service6:"Индивидуальная консультация",desc6:"Не уверены, что нужно вашему автомобилю? Свяжитесь с нами — вместе обсудим подходящее решение.",
+        service7:"Замена шин",desc7:"Меняем шины в соответствии с сезоном. Свяжитесь с нами, чтобы договориться о времени.",
+        service8:"Обслуживание кондиционера",desc8:"Обслуживаем автомобильную систему кондиционирования, чтобы поездки были комфортными.",
+        service9:"Техническое обслуживание",desc9:"Во время осмотра мы проверяем важные узлы автомобиля и согласуем с вами необходимые сервисные работы.",
+        sub2:"О КОМПАНИИ",aboutTitle:"EZT Autohandel –<br>ваш партнёр в Трирвайлере",
+        aboutText:"В EZT Autohandel мы занимаемся всем, что связано с вашим автомобилем. Помимо торговли, покупки и продажи автомобилей, мы предлагаем услуги по уходу, покраске, ремонту, замене шин, обслуживанию кондиционера и техническому обслуживанию. Мы стремимся к простому и личному общению и предлагаем сервис с учётом ваших потребностей.",
+        point1:"Торговля автомобилями",point2:"Покупка и продажа",point3:"Покраска и уход",point4:"Ремонт",point5:"Замена шин",point6:"Обслуживание кондиционера",point7:"Техобслуживание",aboutBtn:"Связаться с нами →",
+        sub3:"МЫ ВСЕГДА НА СВЯЗИ",contactTitle:"Контакты",contactText:"Есть вопросы об услугах или хотите купить либо продать автомобиль? Свяжитесь с нами.",
+        company:"EZT-Exporthandel GmbH",country:"Германия",map:"Построить маршрут →",writeTitle:"Напишите нам",writeText:"Хотите узнать больше или у вас есть конкретный вопрос? Будем рады вашему сообщению.",emailBtn:"Отправить письмо →",footerContact:"Контакты",top:"Наверх ↑"
+      }
+    };
+
+    const languageSelect = document.getElementById('language');
+    function setLanguage(lang){
+      const dict = translations[lang] || translations.de;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('[data-t]').forEach(el => {
+        const key = el.dataset.t;
+        if (Object.prototype.hasOwnProperty.call(dict,key)) el.innerHTML = dict[key];
+      });
+      languageSelect.value = lang;
+      try { localStorage.setItem('ezt-language',lang); } catch(e) { /* storage may be disabled */ }
+    }
+    languageSelect.addEventListener('change',e => setLanguage(e.target.value));
+    let savedLanguage = 'de';
+    try { savedLanguage = localStorage.getItem('ezt-language') || 'de'; } catch(e) {}
+    setLanguage(translations[savedLanguage] ? savedLanguage : 'de');
+
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('mainNav');
+    menuToggle.addEventListener('click',() => {
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded',String(isOpen));
+      menuToggle.setAttribute('aria-label',isOpen ? 'Menü schließen' : 'Menü öffnen');
+      menuToggle.textContent = isOpen ? '×' : '☰';
+    });
+    mainNav.querySelectorAll('a').forEach(link => link.addEventListener('click',() => {
+      mainNav.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded','false');
+      menuToggle.setAttribute('aria-label','Menü öffnen');
+      menuToggle.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
