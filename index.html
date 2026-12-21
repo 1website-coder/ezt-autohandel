@@ -2,431 +2,603 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="EZT GmbH Exporthandel in Trierweiler – Fahrzeughandel, Reparaturen, Karosseriearbeiten, Scheibenreparatur, Unfallgutachten und Baugeräte.">
-  <meta name="theme-color" content="#101820">
-  <title>EZT GmbH Exporthandel | Trierweiler</title>
-
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: #101820;
-      color: #fff;
-      line-height: 1.6;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .container {
-      width: 90%;
-      max-width: 1200px;
-      margin: auto;
-    }
-
-    header {
-      background: #0a1118;
-      border-bottom: 1px solid #263746;
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-    }
-
-    .navbar {
-      min-height: 85px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 27px;
-      font-weight: 900;
-      color: #fff;
-      line-height: 1.2;
-      white-space: nowrap;
-    }
-
-    .logo span {
-      color: #e6a23c;
-    }
-
-    .logo small {
-      display: block;
-      font-size: 11px;
-      letter-spacing: 4px;
-      color: #b7c3ce;
-      margin-top: 5px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 25px;
-    }
-
-    nav a {
-      color: #d7e0e8;
-      font-size: 14px;
-      transition: 0.3s;
-    }
-
-    nav a:hover {
-      color: #e6a23c;
-    }
-
-    .language {
-      background: #1c2a36;
-      color: #fff;
-      border: 1px solid #455766;
-      border-radius: 5px;
-      padding: 9px;
-      cursor: pointer;
-    }
-
-    .hero {
-      min-height: 570px;
-      display: flex;
-      align-items: center;
-      background:
-        linear-gradient(90deg, rgba(10,17,24,.96), rgba(10,17,24,.68)),
-        url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85")
-        center/cover no-repeat;
-    }
-
-    .hero-content {
-      max-width: 750px;
-      padding: 90px 0;
-    }
-
-    .hero h1 {
-      font-size: clamp(36px, 6vw, 65px);
-      line-height: 1.12;
-      margin-bottom: 22px;
-    }
-
-    .hero h1 span {
-      color: #e6a23c;
-    }
-
-    .hero p {
-      font-size: 18px;
-      color: #d5dce2;
-      max-width: 650px;
-      margin-bottom: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #e6a23c;
-      color: #101820;
-      padding: 13px 25px;
-      border-radius: 5px;
-      font-weight: bold;
-      transition: 0.3s;
-      margin: 5px 8px 5px 0;
-    }
-
-    .button:hover {
-      background: #ffc15d;
-      transform: translateY(-2px);
-    }
-
-    .button.secondary {
-      background: transparent;
-      color: #fff;
-      border: 1px solid #e6a23c;
-    }
-
-    section {
-      padding: 85px 0;
-    }
-
-    .section-title {
-      text-align: center;
-      margin-bottom: 45px;
-    }
-
-    .section-title h2 {
-      font-size: 36px;
-      margin-bottom: 12px;
-    }
-
-    .section-title h2 span {
-      color: #e6a23c;
-    }
-
-    .section-title p {
-      color: #aebbc6;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
-
-    .card {
-      background: #192631;
-      border: 1px solid #2c3d4b;
-      border-radius: 9px;
-      padding: 28px;
-      transition: 0.3s;
-    }
-
-    .card:hover {
-      transform: translateY(-5px);
-      border-color: #e6a23c;
-    }
-
-    .number {
-      color: #e6a23c;
-      font-size: 30px;
-      font-weight: bold;
-      margin-bottom: 15px;
-    }
-
-    .card h3 {
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: #b8c4ce;
-      font-size: 15px;
-    }
-
-    .about {
-      background: #15212b;
-    }
-
-    .about-content {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 45px;
-      align-items: center;
-    }
-
-    .about-content h2 {
-      font-size: 35px;
-      margin-bottom: 20px;
-    }
-
-    .about-content h2 span {
-      color: #e6a23c;
-    }
-
-    .about-content p {
-      color: #c1ccd5;
-      margin-bottom: 15px;
-    }
-
-    .about-list {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 25px;
-    }
-
-    .about-list div {
-      background: #1e303d;
-      padding: 13px;
-      border-radius: 5px;
-      color: #e5ebef;
-    }
-
-    .about-list div::before {
-      content: "✓ ";
-      color: #e6a23c;
-      font-weight: bold;
-    }
-
-    .about-image {
-      min-height: 350px;
-      border-radius: 10px;
-      background:
-        linear-gradient(rgba(0,0,0,.1), rgba(0,0,0,.2)),
-        url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85")
-        center/cover;
-    }
-
-    .hours {
-      background: #101820;
-    }
-
-    .hours-box {
-      max-width: 750px;
-      margin: auto;
-      background: #192631;
-      border: 1px solid #344653;
-      border-radius: 10px;
-      padding: 35px;
-      text-align: center;
-    }
-
-    .hours-box h3 {
-      font-size: 25px;
-      margin-bottom: 20px;
-      color: #e6a23c;
-    }
-
-    .hours-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 13px 5px;
-      border-bottom: 1px solid #344653;
-      text-align: left;
-    }
-
-    .hours-row:last-of-type {
-      border-bottom: none;
-    }
-
-    .appointment {
-      margin-top: 25px;
-      color: #e6a23c;
-      font-weight: bold;
-      font-size: 17px;
-    }
-
-    .contact {
-      background: #15212b;
-    }
-
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 22px;
-    }
-
-    .contact-box {
-      background: #1c2b37;
-      padding: 25px;
-      border-radius: 8px;
-      border: 1px solid #344653;
-    }
-
-    .contact-box h3 {
-      color: #e6a23c;
-      margin-bottom: 12px;
-    }
-
-    .contact-box p {
-      color: #d0d9e0;
-      overflow-wrap: anywhere;
-    }
-
-    .contact-box a:hover {
-      color: #e6a23c;
-    }
-
-    footer {
-      background: #080e13;
-      padding: 30px 0;
-      text-align: center;
-      color: #9eabb5;
-      font-size: 14px;
-    }
-
-    footer .footer-logo {
-      color: #fff;
-      font-size: 22px;
-      font-weight: bold;
-      margin-bottom: 8px;
-    }
-
-    footer .footer-logo span {
-      color: #e6a23c;
-    }
-
-    @media (max-width: 850px) {
-      .navbar {
-        flex-wrap: wrap;
-        padding: 17px 0;
-      }
-
-      nav {
-        order: 3;
-        width: 100%;
-        flex-wrap: wrap;
-        gap: 15px;
-      }
-
-      .cards {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .about-content {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 550px) {
-      .logo {
-        font-size: 21px;
-      }
-
-      nav {
-        gap: 12px;
-      }
-
-      nav a {
-        font-size: 12px;
-      }
-
-      .cards,
-      .contact-grid {
-        grid-template-columns: 1fr;
-      }
-
-      .about-list {
-        grid-template-columns: 1fr;
-      }
-
-      .hero {
-        min-height: 500px;
-      }
-
-      .hero p {
-        font-size: 16px;
-      }
-
-      section {
-        padding: 60px 0;
-      }
-
-      .hours-box {
-        padding: 22px;
-      }
-
-      .hours-row {
-        font-size: 14px;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EZT GmbH Exporthandel | Trierweiler</title>
+<meta name="description" content="EZT GmbH Exporthandel – Fahrzeughandel, Reparaturen, Karosserie, Scheibenreparatur, Unfallgutachten und Baugeräte in Trierweiler.">
+
+<style>
+:root {
+  --black: #080b10;
+  --dark: #101720;
+  --panel: #151f2b;
+  --red: #f04452;
+  --blue: #2589ff;
+  --green: #20c77a;
+  --white: #ffffff;
+  --muted: #aab6c5;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--black);
+  color: var(--white);
+  line-height: 1.65;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  background: rgba(8, 11, 16, .94);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid rgba(255,255,255,.09);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  min-height: 85px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -1px;
+  line-height: 1.2;
+}
+
+.logo .red { color: var(--red); }
+.logo .blue { color: var(--blue); }
+.logo .green { color: var(--green); }
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #b6c1cc;
+  margin-top: 5px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+nav a {
+  font-size: 14px;
+  color: #d7e0e9;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+.language {
+  background: var(--panel);
+  border: 1px solid #39495b;
+  color: white;
+  padding: 10px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(5,9,15,.97), rgba(5,9,15,.70)),
+    url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=85")
+    center/cover no-repeat;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  border-radius: 50%;
+  background: var(--blue);
+  filter: blur(180px);
+  opacity: .20;
+  right: -100px;
+  top: 40px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 760px;
+  padding: 100px 0;
+  animation: appear 1s ease;
+}
+
+.eyebrow {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid rgba(32,199,122,.5);
+  color: var(--green);
+  background: rgba(32,199,122,.08);
+  border-radius: 30px;
+  font-size: 13px;
+  margin-bottom: 25px;
+  letter-spacing: 1px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 76px);
+  line-height: 1.08;
+  font-weight: 900;
+  margin-bottom: 25px;
+}
+
+.hero h1 .red { color: var(--red); }
+.hero h1 .blue { color: var(--blue); }
+.hero h1 .green { color: var(--green); }
+
+.hero p {
+  max-width: 650px;
+  color: #c4cfda;
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.button {
+  display: inline-block;
+  padding: 14px 25px;
+  border-radius: 7px;
+  font-weight: bold;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.button:hover {
+  transform: translateY(-4px);
+  filter: brightness(1.15);
+}
+
+.button-red {
+  background: var(--red);
+  color: white;
+}
+
+.button-blue {
+  background: var(--blue);
+  color: white;
+}
+
+.button-green {
+  background: var(--green);
+  color: #06120b;
+}
+
+.button-outline {
+  border: 1px solid #68798b;
+  color: white;
+}
+
+/* COLOR STRIPE */
+
+.color-stripe {
+  height: 5px;
+  background: linear-gradient(90deg,
+    var(--red) 0%,
+    var(--red) 33%,
+    var(--blue) 33%,
+    var(--blue) 66%,
+    var(--green) 66%,
+    var(--green) 100%);
+}
+
+/* GENERAL SECTIONS */
+
+section {
+  padding: 90px 0;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.section-title .tag {
+  color: var(--green);
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.section-title h2 {
+  font-size: clamp(30px, 5vw, 43px);
+  margin: 12px 0;
+}
+
+.section-title h2 span {
+  color: var(--blue);
+}
+
+.section-title p {
+  color: var(--muted);
+}
+
+/* SERVICES */
+
+.services {
+  background: var(--dark);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 30px;
+  background: linear-gradient(145deg, #182431, #101720);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 13px;
+  transition: .35s;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 0;
+  background: var(--blue);
+  transition: .35s;
+}
+
+.card:nth-child(3n+1)::before { background: var(--red); }
+.card:nth-child(3n+2)::before { background: var(--blue); }
+.card:nth-child(3n)::before { background: var(--green); }
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255,255,255,.22);
+  box-shadow: 0 15px 40px rgba(0,0,0,.25);
+}
+
+.card:hover::before {
+  height: 100%;
+}
+
+.number {
+  font-size: 31px;
+  font-weight: 900;
+  margin-bottom: 16px;
+  color: var(--blue);
+}
+
+.card:nth-child(3n+1) .number { color: var(--red); }
+.card:nth-child(3n) .number { color: var(--green); }
+
+.card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.card p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* ABOUT */
+
+.about {
+  background: var(--black);
+}
+
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-content h2 {
+  font-size: 38px;
+  line-height: 1.2;
+  margin-bottom: 22px;
+}
+
+.about-content h2 span {
+  color: var(--green);
+}
+
+.about-content p {
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.about-image {
+  min-height: 400px;
+  border-radius: 15px;
+  border: 1px solid rgba(37,137,255,.35);
+  background:
+    linear-gradient(135deg, rgba(8,11,16,.1), rgba(8,11,16,.4)),
+    url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1200&q=85")
+    center/cover;
+  box-shadow: 20px 20px 0 rgba(37,137,255,.12);
+}
+
+.about-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.about-list div {
+  padding: 12px;
+  background: var(--panel);
+  border-radius: 7px;
+  border: 1px solid rgba(255,255,255,.07);
+  font-size: 14px;
+}
+
+.about-list div::before {
+  content: "✓ ";
+  color: var(--green);
+  font-weight: bold;
+}
+
+/* OPENING HOURS */
+
+.hours {
+  background: var(--dark);
+}
+
+.hours-box {
+  max-width: 760px;
+  margin: auto;
+  background: linear-gradient(145deg, #192735, #111923);
+  border: 1px solid rgba(37,137,255,.3);
+  border-radius: 15px;
+  padding: 38px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.2);
+}
+
+.hours-box h3 {
+  font-size: 25px;
+  text-align: center;
+  margin-bottom: 25px;
+  color: var(--blue);
+}
+
+.hours-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 5px;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.hours-row:last-of-type {
+  border-bottom: none;
+}
+
+.hours-row span:last-child {
+  color: var(--green);
+  font-weight: bold;
+  text-align: right;
+}
+
+.appointment {
+  text-align: center;
+  color: var(--green);
+  font-weight: bold;
+  margin: 28px 0;
+}
+
+/* CONTACT */
+
+.contact {
+  background: var(--black);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.contact-box {
+  padding: 30px;
+  background: var(--panel);
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,.08);
+  transition: .3s;
+}
+
+.contact-box:nth-child(1) { border-top: 3px solid var(--red); }
+.contact-box:nth-child(2) { border-top: 3px solid var(--blue); }
+.contact-box:nth-child(3) { border-top: 3px solid var(--green); }
+.contact-box:nth-child(4) { border-top: 3px solid var(--red); }
+
+.contact-box:hover {
+  transform: translateY(-5px);
+}
+
+.contact-box h3 {
+  margin-bottom: 15px;
+  font-size: 20px;
+}
+
+.contact-box p {
+  color: #c4cfda;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-box a:hover {
+  color: var(--green);
+}
+
+/* FOOTER */
+
+footer {
+  background: #05070a;
+  border-top: 1px solid rgba(255,255,255,.1);
+  padding: 35px 0;
+  text-align: center;
+  color: #929eaa;
+  font-size: 13px;
+}
+
+.footer-logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.footer-logo .red { color: var(--red); }
+.footer-logo .blue { color: var(--blue); }
+.footer-logo .green { color: var(--green); }
+
+footer p {
+  margin: 5px 0;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .navbar {
+    flex-wrap: wrap;
+    padding: 15px 0;
+  }
+
+  nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .logo {
+    font-size: 22px;
+  }
+
+  nav {
+    gap: 12px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .cards,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-list {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 560px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  section {
+    padding: 65px 0;
+  }
+
+  .hours-box {
+    padding: 22px;
+  }
+
+  .hours-row {
+    font-size: 13px;
+  }
+
+  .about-image {
+    min-height: 270px;
+  }
+}
+</style>
 </head>
 
 <body>
 
 <header>
   <div class="container navbar">
+
     <a href="#home" class="logo">
-      EZT <span>GmbH</span>
+      EZT <span class="red">G</span><span class="blue">m</span><span class="green">bH</span>
       <small>EXPORTHANDEL</small>
     </a>
 
@@ -444,593 +616,550 @@
       <option value="pl">PL</option>
       <option value="ru">RU</option>
     </select>
+
   </div>
 </header>
 
+<div class="color-stripe"></div>
+
 <main>
 
-  <section class="hero" id="home">
-    <div class="container">
-      <div class="hero-content">
-        <h1 data-t="heroTitle">
-          EZT GmbH <span>Exporthandel</span>
-        </h1>
+<!-- HERO -->
 
-        <p data-t="heroText">
-          Ihr zuverlässiger Partner für Fahrzeughandel, Reparaturen,
-          Karosseriearbeiten, Unfallgutachten und Baugeräte.
-        </p>
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
 
-        <a href="#services" class="button" data-t="heroButton">
+      <div class="eyebrow" data-t="heroTag">
+        IHR PARTNER FÜR FAHRZEUGE & MEHR
+      </div>
+
+      <h1 data-t="heroTitle">
+        EZT GmbH <span class="red">Export</span><span class="blue">handel</span>
+      </h1>
+
+      <p data-t="heroText">
+        Fahrzeughandel, Reparaturen, Karosseriearbeiten, Scheibenreparatur,
+        Unfallgutachten und Baugeräte – alles aus einer Hand.
+      </p>
+
+      <div class="buttons">
+        <a href="#services" class="button button-red" data-t="heroButton">
           Unsere Leistungen
         </a>
 
-        <a href="#contact" class="button secondary" data-t="contactButton">
+        <a href="#contact" class="button button-outline" data-t="contactButton">
           Kontakt aufnehmen
         </a>
-      </div>
-    </div>
-  </section>
 
-  <section id="services">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-t="servicesTitle">Unsere <span>Leistungen</span></h2>
-        <p data-t="servicesSubtitle">
-          Alles aus einer Hand – zuverlässig und professionell.
-        </p>
-      </div>
-
-      <div class="cards">
-
-        <article class="card">
-          <div class="number">01</div>
-          <h3 data-t="service1">Fahrzeughandel</h3>
-          <p data-t="desc1">Handel mit Fahrzeugen und zuverlässige Unterstützung beim Fahrzeugkauf.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">02</div>
-          <h3 data-t="service2">An- und Verkauf</h3>
-          <p data-t="desc2">Wir kaufen und verkaufen Fahrzeuge zu fairen Konditionen.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">03</div>
-          <h3 data-t="service3">Lackierung</h3>
-          <p data-t="desc3">Professionelle Lackierarbeiten und optische Aufwertung Ihres Fahrzeugs.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">04</div>
-          <h3 data-t="service4">Fahrzeugaufbereitung</h3>
-          <p data-t="desc4">Gründliche Innen- und Außenreinigung sowie Pflege Ihres Fahrzeugs.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">05</div>
-          <h3 data-t="service5">Reparatur</h3>
-          <p data-t="desc5">Professionelle Reparaturarbeiten rund um Ihr Fahrzeug.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">06</div>
-          <h3 data-t="service6">Karosserie & Ausbeulen</h3>
-          <p data-t="desc6">Beseitigung von Dellen und Karosserieschäden.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">07</div>
-          <h3 data-t="service7">Scheibenreparatur</h3>
-          <p data-t="desc7">Reparatur von Steinschlägen und kleineren Glasschäden an Fahrzeugscheiben.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">08</div>
-          <h3 data-t="service8">Unfallgutachten</h3>
-          <p data-t="desc8">Unterstützung rund um Unfallgutachten und die Dokumentation von Unfallschäden.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">09</div>
-          <h3 data-t="service9">Angebote & Kostenvoranschläge</h3>
-          <p data-t="desc9">Transparente Angebote und Kostenvoranschläge für geplante Arbeiten.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">10</div>
-          <h3 data-t="service10">Persönliche Beratung</h3>
-          <p data-t="desc10">Wir beraten Sie persönlich und finden gemeinsam die passende Lösung.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">11</div>
-          <h3 data-t="service11">Reifenwechsel</h3>
-          <p data-t="desc11">Reifenwechsel und Unterstützung rund um Ihre Bereifung.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">12</div>
-          <h3 data-t="service12">Klimaservice</h3>
-          <p data-t="desc12">Service und Pflege Ihrer Fahrzeugklimaanlage.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">13</div>
-          <h3 data-t="service13">Inspektion</h3>
-          <p data-t="desc13">Kontrolle und Wartung Ihres Fahrzeugs.</p>
-        </article>
-
-        <article class="card">
-          <div class="number">14</div>
-          <h3 data-t="service14">Handel mit Baugeräten</h3>
-          <p data-t="desc14">An- und Verkauf von Baugeräten und Maschinen.</p>
-        </article>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="about" id="about">
-    <div class="container about-content">
-      <div>
-        <h2 data-t="aboutTitle">Über <span>EZT GmbH Exporthandel</span></h2>
-
-        <p data-t="aboutText1">
-          Wir bieten vielfältige Leistungen rund um Fahrzeuge und Baugeräte.
-          Zuverlässigkeit, Qualität und persönliche Beratung stehen bei uns im Mittelpunkt.
-        </p>
-
-        <p data-t="aboutText2">
-          Sprechen Sie uns an. Wir beraten Sie gerne und vereinbaren einen passenden Termin.
-        </p>
-
-        <div class="about-list">
-          <div data-t="point1">Fahrzeughandel</div>
-          <div data-t="point2">Reparaturen</div>
-          <div data-t="point3">Karosseriearbeiten</div>
-          <div data-t="point4">Scheibenreparatur</div>
-          <div data-t="point5">Unfallgutachten</div>
-          <div data-t="point6">Kostenvoranschläge</div>
-          <div data-t="point7">Baugerätehandel</div>
-          <div data-t="point8">Persönliche Beratung</div>
-        </div>
-      </div>
-
-      <div class="about-image" role="img" aria-label="Werkstatt und Fahrzeug"></div>
-    </div>
-  </section>
-
-  <section class="hours" id="hours">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-t="hoursTitle">Unsere <span>Öffnungszeiten</span></h2>
-        <p data-t="hoursSubtitle">Wir sind gerne für Sie da.</p>
-      </div>
-
-      <div class="hours-box">
-        <h3 data-t="hoursHeading">Öffnungszeiten</h3>
-
-        <div class="hours-row">
-          <strong data-t="weekdays">Montag – Freitag</strong>
-          <span>09:00 – 17:00 Uhr</span>
-        </div>
-
-        <div class="hours-row">
-          <strong data-t="saturday">Samstag</strong>
-          <span data-t="byAppointment">Nach Vereinbarung</span>
-        </div>
-
-        <div class="hours-row">
-          <strong data-t="sunday">Sonntag</strong>
-          <span data-t="closed">Geschlossen</span>
-        </div>
-
-        <p class="appointment" data-t="appointment">
-          Termine nach Vereinbarung – auch samstags möglich.
-        </p>
-
-        <a href="tel:+491726956441" class="button" data-t="callButton">
+        <a href="tel:+491726956441" class="button button-green" data-t="callButton">
           Jetzt anrufen
         </a>
       </div>
-    </div>
-  </section>
 
-  <section class="contact" id="contact">
-    <div class="container">
-      <div class="section-title">
-        <h2 data-t="contactTitle">Kontakt <span>& Anfahrt</span></h2>
-        <p data-t="contactSubtitle">
-          Wir freuen uns auf Ihre Anfrage.
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="tag" data-t="servicesTag">WAS WIR ANBIETEN</div>
+      <h2 data-t="servicesTitle">Unsere <span>Leistungen</span></h2>
+      <p data-t="servicesSubtitle">Qualität, Zuverlässigkeit und persönliche Beratung.</p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card">
+        <div class="number">01</div>
+        <h3 data-t="service1">Fahrzeughandel</h3>
+        <p data-t="desc1">Handel mit Fahrzeugen und Unterstützung beim Fahrzeugkauf.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">02</div>
+        <h3 data-t="service2">An- und Verkauf</h3>
+        <p data-t="desc2">Wir kaufen und verkaufen Fahrzeuge zu fairen Konditionen.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">03</div>
+        <h3 data-t="service3">Lackierung</h3>
+        <p data-t="desc3">Professionelle Lackierarbeiten und Fahrzeugaufwertung.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">04</div>
+        <h3 data-t="service4">Fahrzeugaufbereitung</h3>
+        <p data-t="desc4">Gründliche Innen- und Außenreinigung sowie Fahrzeugpflege.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">05</div>
+        <h3 data-t="service5">Reparatur</h3>
+        <p data-t="desc5">Professionelle Reparaturarbeiten rund um Ihr Fahrzeug.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">06</div>
+        <h3 data-t="service6">Karosserie & Ausbeulen</h3>
+        <p data-t="desc6">Beseitigung von Dellen und Karosserieschäden.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">07</div>
+        <h3 data-t="service7">Scheibenreparatur</h3>
+        <p data-t="desc7">Reparatur von Steinschlägen und kleineren Glasschäden.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">08</div>
+        <h3 data-t="service8">Unfallgutachten</h3>
+        <p data-t="desc8">Unterstützung bei Unfallgutachten und Schadensdokumentation.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">09</div>
+        <h3 data-t="service9">Angebote & Kostenvoranschläge</h3>
+        <p data-t="desc9">Transparente Angebote und Kostenvoranschläge für geplante Arbeiten.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">10</div>
+        <h3 data-t="service10">Persönliche Beratung</h3>
+        <p data-t="desc10">Wir beraten Sie persönlich und finden gemeinsam die passende Lösung.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">11</div>
+        <h3 data-t="service11">Reifenwechsel</h3>
+        <p data-t="desc11">Reifenwechsel und Unterstützung rund um Ihre Bereifung.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">12</div>
+        <h3 data-t="service12">Klimaservice</h3>
+        <p data-t="desc12">Service und Pflege Ihrer Fahrzeugklimaanlage.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">13</div>
+        <h3 data-t="service13">Inspektion</h3>
+        <p data-t="desc13">Kontrolle und Wartung Ihres Fahrzeugs.</p>
+      </article>
+
+      <article class="card">
+        <div class="number">14</div>
+        <h3 data-t="service14">Handel mit Baugeräten</h3>
+        <p data-t="desc14">An- und Verkauf von Baugeräten und Maschinen.</p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+  <div class="container about-content">
+
+    <div>
+      <div class="section-title" style="text-align:left; margin-bottom:25px;">
+        <div class="tag" data-t="aboutTag">DAS SIND WIR</div>
+        <h2 data-t="aboutTitle">Über <span>EZT GmbH Exporthandel</span></h2>
+      </div>
+
+      <p data-t="aboutText1">
+        Wir bieten vielfältige Leistungen rund um Fahrzeuge und Baugeräte.
+        Zuverlässigkeit, Qualität und persönliche Beratung stehen bei uns im Mittelpunkt.
+      </p>
+
+      <p data-t="aboutText2">
+        Sprechen Sie uns an. Wir beraten Sie gerne und vereinbaren einen passenden Termin.
+      </p>
+
+      <div class="about-list">
+        <div data-t="point1">Fahrzeughandel</div>
+        <div data-t="point2">Reparaturen</div>
+        <div data-t="point3">Karosseriearbeiten</div>
+        <div data-t="point4">Scheibenreparatur</div>
+        <div data-t="point5">Unfallgutachten</div>
+        <div data-t="point6">Kostenvoranschläge</div>
+        <div data-t="point7">Baugerätehandel</div>
+        <div data-t="point8">Persönliche Beratung</div>
+      </div>
+    </div>
+
+    <div class="about-image" role="img" aria-label="Werkstatt und Fahrzeug"></div>
+
+  </div>
+</section>
+
+<!-- HOURS -->
+
+<section class="hours" id="hours">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="tag" data-t="hoursTag">WIR SIND FÜR SIE DA</div>
+      <h2 data-t="hoursTitle">Unsere <span>Öffnungszeiten</span></h2>
+      <p data-t="hoursSubtitle">Wir freuen uns auf Ihren Besuch.</p>
+    </div>
+
+    <div class="hours-box">
+
+      <h3 data-t="hoursHeading">Öffnungszeiten</h3>
+
+      <div class="hours-row">
+        <strong data-t="weekdays">Montag – Freitag</strong>
+        <span>09:00 – 17:00 Uhr</span>
+      </div>
+
+      <div class="hours-row">
+        <strong data-t="saturday">Samstag</strong>
+        <span data-t="byAppointment">Nach Vereinbarung</span>
+      </div>
+
+      <div class="hours-row">
+        <strong data-t="sunday">Sonntag</strong>
+        <span data-t="closed">Geschlossen</span>
+      </div>
+
+      <p class="appointment" data-t="appointment">
+        Termine nach Vereinbarung – auch samstags möglich.
+      </p>
+
+      <div style="text-align:center;">
+        <a href="tel:+491726956441" class="button button-green" data-t="callButton">
+          Jetzt anrufen
+        </a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+  <div class="container">
+
+    <div class="section-title">
+      <div class="tag" data-t="contactTag">WIR FREUEN UNS AUF SIE</div>
+      <h2 data-t="contactTitle">Kontakt <span>& Anfahrt</span></h2>
+      <p data-t="contactSubtitle">Nehmen Sie Kontakt mit uns auf.</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-box">
+        <h3 data-t="companyTitle">Unternehmen</h3>
+        <p><strong>EZT GmbH Exporthandel</strong></p>
+        <p>Roderstraße 9</p>
+        <p>54311 Trierweiler</p>
+        <p>Deutschland</p>
+      </div>
+
+      <div class="contact-box">
+        <h3 data-t="phoneTitle">Telefon & Handy</h3>
+        <p>
+          <span data-t="officePhone">Telefon:</span>
+          <a href="tel:+496519985872">+49 651 9985872</a>
+        </p>
+        <p>
+          <span data-t="mobilePhone">Handy:</span>
+          <a href="tel:+491726956441">+49 172 6956441</a>
         </p>
       </div>
 
-      <div class="contact-grid">
-
-        <div class="contact-box">
-          <h3 data-t="companyTitle">Unternehmen</h3>
-          <p><strong>EZT GmbH Exporthandel</strong></p>
-          <p>Roderstraße 9</p>
-          <p>54311 Trierweiler</p>
-          <p>Deutschland</p>
-        </div>
-
-        <div class="contact-box">
-          <h3 data-t="phoneTitle">Telefon & Handy</h3>
-          <p>
-            <span data-t="officePhone">Telefon:</span>
-            <a href="tel:+496519985872">+49 651 9985872</a>
-          </p>
-          <p>
-            <span data-t="mobilePhone">Handy:</span>
-            <a href="tel:+491726956441">+49 172 6956441</a>
-          </p>
-        </div>
-
-        <div class="contact-box">
-          <h3 data-t="emailTitle">E-Mail & Internet</h3>
-          <p>
-            E-Mail:
-            <a href="mailto:info@eztr.de">info@eztr.de</a>
-          </p>
-          <p>
-            Website:
-            <a href="https://www.eztr.de" target="_blank" rel="noopener">www.eztr.de</a>
-          </p>
-        </div>
-
-        <div class="contact-box">
-          <h3 data-t="appointmentTitle">Termine</h3>
-          <p data-t="appointmentText">
-            Termine nach Vereinbarung. Auch samstags sind Termine möglich.
-            Rufen Sie uns einfach an.
-          </p>
-          <a href="tel:+491726956441" class="button" data-t="appointmentButton">
-            Termin vereinbaren
-          </a>
-        </div>
-
+      <div class="contact-box">
+        <h3 data-t="emailTitle">E-Mail & Internet</h3>
+        <p>E-Mail: <a href="mailto:info@eztr.de">info@eztr.de</a></p>
+        <p>Website: <a href="https://www.eztr.de">www.eztr.de</a></p>
       </div>
+
+      <div class="contact-box">
+        <h3 data-t="appointmentTitle">Termine</h3>
+        <p data-t="appointmentText">
+          Termine nach Vereinbarung. Auch samstags sind Termine möglich.
+          Rufen Sie uns einfach an.
+        </p>
+        <br>
+        <a href="tel:+491726956441" class="button button-blue" data-t="appointmentButton">
+          Termin vereinbaren
+        </a>
+      </div>
+
     </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
+<div class="color-stripe"></div>
+
 <footer>
   <div class="container">
-    <div class="footer-logo">EZT <span>GmbH</span> Exporthandel</div>
+    <div class="footer-logo">
+      EZT <span class="red">G</span><span class="blue">m</span><span class="green">bH</span> Exporthandel
+    </div>
+
     <p>Roderstraße 9 · 54311 Trierweiler · Deutschland</p>
     <p>Telefon: +49 651 9985872 · Handy: +49 172 6956441</p>
     <p>info@eztr.de · www.eztr.de</p>
-    <p style="margin-top:15px;">© <span id="year"></span> EZT GmbH Exporthandel. <span data-t="rights">Alle Rechte vorbehalten.</span></p>
+    <p style="margin-top:15px;">
+      © <span id="year"></span> EZT GmbH Exporthandel.
+      <span data-t="rights">Alle Rechte vorbehalten.</span>
+    </p>
   </div>
 </footer>
 
 <script>
-  const translations = {
-    de: {
-      navHome: "Startseite",
-      navServices: "Leistungen",
-      navAbout: "Über uns",
-      navHours: "Öffnungszeiten",
-      navContact: "Kontakt",
-      heroTitle: 'EZT GmbH <span>Exporthandel</span>',
-      heroText: "Ihr zuverlässiger Partner für Fahrzeughandel, Reparaturen, Karosseriearbeiten, Unfallgutachten und Baugeräte.",
-      heroButton: "Unsere Leistungen",
-      contactButton: "Kontakt aufnehmen",
-      servicesTitle: 'Unsere <span>Leistungen</span>',
-      servicesSubtitle: "Alles aus einer Hand – zuverlässig und professionell.",
-      service1: "Fahrzeughandel",
-      desc1: "Handel mit Fahrzeugen und zuverlässige Unterstützung beim Fahrzeugkauf.",
-      service2: "An- und Verkauf",
-      desc2: "Wir kaufen und verkaufen Fahrzeuge zu fairen Konditionen.",
-      service3: "Lackierung",
-      desc3: "Professionelle Lackierarbeiten und optische Aufwertung Ihres Fahrzeugs.",
-      service4: "Fahrzeugaufbereitung",
-      desc4: "Gründliche Innen- und Außenreinigung sowie Pflege Ihres Fahrzeugs.",
-      service5: "Reparatur",
-      desc5: "Professionelle Reparaturarbeiten rund um Ihr Fahrzeug.",
-      service6: "Karosserie & Ausbeulen",
-      desc6: "Beseitigung von Dellen und Karosserieschäden.",
-      service7: "Scheibenreparatur",
-      desc7: "Reparatur von Steinschlägen und kleineren Glasschäden an Fahrzeugscheiben.",
-      service8: "Unfallgutachten",
-      desc8: "Unterstützung rund um Unfallgutachten und die Dokumentation von Unfallschäden.",
-      service9: "Angebote & Kostenvoranschläge",
-      desc9: "Transparente Angebote und Kostenvoranschläge für geplante Arbeiten.",
-      service10: "Persönliche Beratung",
-      desc10: "Wir beraten Sie persönlich und finden gemeinsam die passende Lösung.",
-      service11: "Reifenwechsel",
-      desc11: "Reifenwechsel und Unterstützung rund um Ihre Bereifung.",
-      service12: "Klimaservice",
-      desc12: "Service und Pflege Ihrer Fahrzeugklimaanlage.",
-      service13: "Inspektion",
-      desc13: "Kontrolle und Wartung Ihres Fahrzeugs.",
-      service14: "Handel mit Baugeräten",
-      desc14: "An- und Verkauf von Baugeräten und Maschinen.",
-      aboutTitle: 'Über <span>EZT GmbH Exporthandel</span>',
-      aboutText1: "Wir bieten vielfältige Leistungen rund um Fahrzeuge und Baugeräte. Zuverlässigkeit, Qualität und persönliche Beratung stehen bei uns im Mittelpunkt.",
-      aboutText2: "Sprechen Sie uns an. Wir beraten Sie gerne und vereinbaren einen passenden Termin.",
-      point1: "Fahrzeughandel",
-      point2: "Reparaturen",
-      point3: "Karosseriearbeiten",
-      point4: "Scheibenreparatur",
-      point5: "Unfallgutachten",
-      point6: "Kostenvoranschläge",
-      point7: "Baugerätehandel",
-      point8: "Persönliche Beratung",
-      hoursTitle: 'Unsere <span>Öffnungszeiten</span>',
-      hoursSubtitle: "Wir sind gerne für Sie da.",
-      hoursHeading: "Öffnungszeiten",
-      weekdays: "Montag – Freitag",
-      saturday: "Samstag",
-      sunday: "Sonntag",
-      byAppointment: "Nach Vereinbarung",
-      closed: "Geschlossen",
-      appointment: "Termine nach Vereinbarung – auch samstags möglich.",
-      callButton: "Jetzt anrufen",
-      contactTitle: 'Kontakt <span>& Anfahrt</span>',
-      contactSubtitle: "Wir freuen uns auf Ihre Anfrage.",
-      companyTitle: "Unternehmen",
-      phoneTitle: "Telefon & Handy",
-      officePhone: "Telefon:",
-      mobilePhone: "Handy:",
-      emailTitle: "E-Mail & Internet",
-      appointmentTitle: "Termine",
-      appointmentText: "Termine nach Vereinbarung. Auch samstags sind Termine möglich. Rufen Sie uns einfach an.",
-      appointmentButton: "Termin vereinbaren",
-      rights: "Alle Rechte vorbehalten."
-    },
+const translations = {
+de: {
+navHome:"Startseite", navServices:"Leistungen", navAbout:"Über uns",
+navHours:"Öffnungszeiten", navContact:"Kontakt",
+heroTag:"IHR PARTNER FÜR FAHRZEUGE & MEHR",
+heroTitle:'EZT GmbH <span class="red">Export</span><span class="blue">handel</span>',
+heroText:"Fahrzeughandel, Reparaturen, Karosseriearbeiten, Scheibenreparatur, Unfallgutachten und Baugeräte – alles aus einer Hand.",
+heroButton:"Unsere Leistungen", contactButton:"Kontakt aufnehmen",
+callButton:"Jetzt anrufen",
+servicesTag:"WAS WIR ANBIETEN",
+servicesTitle:'Unsere <span>Leistungen</span>',
+servicesSubtitle:"Qualität, Zuverlässigkeit und persönliche Beratung.",
+service1:"Fahrzeughandel", desc1:"Handel mit Fahrzeugen und Unterstützung beim Fahrzeugkauf.",
+service2:"An- und Verkauf", desc2:"Wir kaufen und verkaufen Fahrzeuge zu fairen Konditionen.",
+service3:"Lackierung", desc3:"Professionelle Lackierarbeiten und Fahrzeugaufwertung.",
+service4:"Fahrzeugaufbereitung", desc4:"Gründliche Innen- und Außenreinigung sowie Fahrzeugpflege.",
+service5:"Reparatur", desc5:"Professionelle Reparaturarbeiten rund um Ihr Fahrzeug.",
+service6:"Karosserie & Ausbeulen", desc6:"Beseitigung von Dellen und Karosserieschäden.",
+service7:"Scheibenreparatur", desc7:"Reparatur von Steinschlägen und kleineren Glasschäden.",
+service8:"Unfallgutachten", desc8:"Unterstützung bei Unfallgutachten und Schadensdokumentation.",
+service9:"Angebote & Kostenvoranschläge", desc9:"Transparente Angebote und Kostenvoranschläge für geplante Arbeiten.",
+service10:"Persönliche Beratung", desc10:"Wir beraten Sie persönlich und finden gemeinsam die passende Lösung.",
+service11:"Reifenwechsel", desc11:"Reifenwechsel und Unterstützung rund um Ihre Bereifung.",
+service12:"Klimaservice", desc12:"Service und Pflege Ihrer Fahrzeugklimaanlage.",
+service13:"Inspektion", desc13:"Kontrolle und Wartung Ihres Fahrzeugs.",
+service14:"Handel mit Baugeräten", desc14:"An- und Verkauf von Baugeräten und Maschinen.",
+aboutTag:"DAS SIND WIR",
+aboutTitle:'Über <span>EZT GmbH Exporthandel</span>',
+aboutText1:"Wir bieten vielfältige Leistungen rund um Fahrzeuge und Baugeräte. Zuverlässigkeit, Qualität und persönliche Beratung stehen bei uns im Mittelpunkt.",
+aboutText2:"Sprechen Sie uns an. Wir beraten Sie gerne und vereinbaren einen passenden Termin.",
+point1:"Fahrzeughandel", point2:"Reparaturen", point3:"Karosseriearbeiten",
+point4:"Scheibenreparatur", point5:"Unfallgutachten",
+point6:"Kostenvoranschläge", point7:"Baugerätehandel",
+point8:"Persönliche Beratung",
+hoursTag:"WIR SIND FÜR SIE DA",
+hoursTitle:'Unsere <span>Öffnungszeiten</span>',
+hoursSubtitle:"Wir freuen uns auf Ihren Besuch.",
+hoursHeading:"Öffnungszeiten",
+weekdays:"Montag – Freitag", saturday:"Samstag", sunday:"Sonntag",
+byAppointment:"Nach Vereinbarung", closed:"Geschlossen",
+appointment:"Termine nach Vereinbarung – auch samstags möglich.",
+contactTag:"WIR FREUEN UNS AUF SIE",
+contactTitle:'Kontakt <span>& Anfahrt</span>',
+contactSubtitle:"Nehmen Sie Kontakt mit uns auf.",
+companyTitle:"Unternehmen", phoneTitle:"Telefon & Handy",
+officePhone:"Telefon:", mobilePhone:"Handy:",
+emailTitle:"E-Mail & Internet", appointmentTitle:"Termine",
+appointmentText:"Termine nach Vereinbarung. Auch samstags sind Termine möglich. Rufen Sie uns einfach an.",
+appointmentButton:"Termin vereinbaren",
+rights:"Alle Rechte vorbehalten."
+},
 
-    en: {
-      navHome: "Home",
-      navServices: "Services",
-      navAbout: "About us",
-      navHours: "Opening hours",
-      navContact: "Contact",
-      heroTitle: 'EZT GmbH <span>Export Trading</span>',
-      heroText: "Your reliable partner for vehicle trading, repairs, bodywork, accident assessments and construction equipment.",
-      heroButton: "Our services",
-      contactButton: "Contact us",
-      servicesTitle: 'Our <span>Services</span>',
-      servicesSubtitle: "Everything from one source – reliable and professional.",
-      service1: "Vehicle trading",
-      desc1: "Vehicle trading and reliable support when buying a vehicle.",
-      service2: "Buying and selling",
-      desc2: "We buy and sell vehicles at fair conditions.",
-      service3: "Painting",
-      desc3: "Professional painting work and vehicle appearance improvement.",
-      service4: "Vehicle detailing",
-      desc4: "Thorough interior and exterior cleaning and vehicle care.",
-      service5: "Repairs",
-      desc5: "Professional repair work for your vehicle.",
-      service6: "Bodywork and dent removal",
-      desc6: "Removal of dents and bodywork damage.",
-      service7: "Windscreen repair",
-      desc7: "Repair of stone chips and minor vehicle glass damage.",
-      service8: "Accident assessments",
-      desc8: "Support with accident assessments and documentation of vehicle damage.",
-      service9: "Quotes and cost estimates",
-      desc9: "Clear quotes and cost estimates for planned work.",
-      service10: "Personal advice",
-      desc10: "Personal advice to help you find the right solution.",
-      service11: "Tyre changes",
-      desc11: "Tyre changes and assistance with your tyres.",
-      service12: "Air conditioning service",
-      desc12: "Service and maintenance of your vehicle's air conditioning.",
-      service13: "Vehicle inspections",
-      desc13: "Vehicle checks and maintenance.",
-      service14: "Construction equipment trading",
-      desc14: "Buying and selling construction equipment and machinery.",
-      aboutTitle: 'About <span>EZT GmbH Export Trading</span>',
-      aboutText1: "We offer a wide range of services for vehicles and construction equipment. Reliability, quality and personal advice are our priorities.",
-      aboutText2: "Get in touch. We will be happy to advise you and arrange a suitable appointment.",
-      point1: "Vehicle trading",
-      point2: "Repairs",
-      point3: "Bodywork",
-      point4: "Windscreen repair",
-      point5: "Accident assessments",
-      point6: "Cost estimates",
-      point7: "Construction equipment",
-      point8: "Personal advice",
-      hoursTitle: 'Our <span>Opening Hours</span>',
-      hoursSubtitle: "We are happy to help.",
-      hoursHeading: "Opening hours",
-      weekdays: "Monday – Friday",
-      saturday: "Saturday",
-      sunday: "Sunday",
-      byAppointment: "By appointment",
-      closed: "Closed",
-      appointment: "Appointments by arrangement – Saturdays also possible.",
-      callButton: "Call now",
-      contactTitle: 'Contact <span>& Location</span>',
-      contactSubtitle: "We look forward to hearing from you.",
-      companyTitle: "Company",
-      phoneTitle: "Phone & Mobile",
-      officePhone: "Phone:",
-      mobilePhone: "Mobile:",
-      emailTitle: "Email & Website",
-      appointmentTitle: "Appointments",
-      appointmentText: "Appointments by arrangement. Saturday appointments are also possible. Just give us a call.",
-      appointmentButton: "Book an appointment",
-      rights: "All rights reserved."
-    },
+en: {
+navHome:"Home", navServices:"Services", navAbout:"About us",
+navHours:"Opening hours", navContact:"Contact",
+heroTag:"YOUR PARTNER FOR VEHICLES & MORE",
+heroTitle:'EZT GmbH <span class="red">Export</span><span class="blue">Trading</span>',
+heroText:"Vehicle trading, repairs, bodywork, windscreen repair, accident assessments and construction equipment – all in one place.",
+heroButton:"Our services", contactButton:"Contact us",
+callButton:"Call now",
+servicesTag:"WHAT WE OFFER",
+servicesTitle:'Our <span>Services</span>',
+servicesSubtitle:"Quality, reliability and personal advice.",
+service1:"Vehicle trading", desc1:"Vehicle trading and assistance when buying a vehicle.",
+service2:"Buying and selling", desc2:"We buy and sell vehicles at fair conditions.",
+service3:"Painting", desc3:"Professional painting work and vehicle appearance improvement.",
+service4:"Vehicle detailing", desc4:"Thorough interior and exterior cleaning and vehicle care.",
+service5:"Repairs", desc5:"Professional repair work for your vehicle.",
+service6:"Bodywork and dent removal", desc6:"Removal of dents and bodywork damage.",
+service7:"Windscreen repair", desc7:"Repair of stone chips and minor glass damage.",
+service8:"Accident assessments", desc8:"Support with accident assessments and damage documentation.",
+service9:"Quotes and cost estimates", desc9:"Clear quotes and cost estimates for planned work.",
+service10:"Personal advice", desc10:"Personal advice to help you find the right solution.",
+service11:"Tyre changes", desc11:"Tyre changes and assistance with your tyres.",
+service12:"Air conditioning service", desc12:"Service and maintenance of your vehicle's air conditioning.",
+service13:"Vehicle inspections", desc13:"Vehicle checks and maintenance.",
+service14:"Construction equipment trading", desc14:"Buying and selling construction equipment and machinery.",
+aboutTag:"WHO WE ARE",
+aboutTitle:'About <span>EZT GmbH Export Trading</span>',
+aboutText1:"We offer a wide range of services for vehicles and construction equipment. Reliability, quality and personal advice are our priorities.",
+aboutText2:"Get in touch. We will be happy to advise you and arrange a suitable appointment.",
+point1:"Vehicle trading", point2:"Repairs", point3:"Bodywork",
+point4:"Windscreen repair", point5:"Accident assessments",
+point6:"Cost estimates", point7:"Construction equipment",
+point8:"Personal advice",
+hoursTag:"WE ARE HERE FOR YOU",
+hoursTitle:'Our <span>Opening Hours</span>',
+hoursSubtitle:"We look forward to your visit.",
+hoursHeading:"Opening hours",
+weekdays:"Monday – Friday", saturday:"Saturday", sunday:"Sunday",
+byAppointment:"By appointment", closed:"Closed",
+appointment:"Appointments by arrangement – Saturdays also possible.",
+contactTag:"WE LOOK FORWARD TO HEARING FROM YOU",
+contactTitle:'Contact <span>& Location</span>',
+contactSubtitle:"Get in touch with us.",
+companyTitle:"Company", phoneTitle:"Phone & Mobile",
+officePhone:"Phone:", mobilePhone:"Mobile:",
+emailTitle:"Email & Website", appointmentTitle:"Appointments",
+appointmentText:"Appointments by arrangement. Saturday appointments are also possible. Just give us a call.",
+appointmentButton:"Book an appointment",
+rights:"All rights reserved."
+},
 
-    pl: {
-      navHome: "Strona główna",
-      navServices: "Usługi",
-      navAbout: "O nas",
-      navHours: "Godziny otwarcia",
-      navContact: "Kontakt",
-      heroTitle: 'EZT GmbH <span>Exporthandel</span>',
-      heroText: "Twój niezawodny partner w handlu pojazdami, naprawach, pracach blacharskich, wycenach powypadkowych i sprzęcie budowlanym.",
-      heroButton: "Nasze usługi",
-      contactButton: "Skontaktuj się z nami",
-      servicesTitle: 'Nasze <span>Usługi</span>',
-      servicesSubtitle: "Wszystko w jednym miejscu – solidnie i profesjonalnie.",
-      service1: "Handel pojazdami",
-      desc1: "Handel pojazdami i pomoc przy zakupie samochodu.",
-      service2: "Kupno i sprzedaż",
-      desc2: "Kupujemy i sprzedajemy pojazdy na uczciwych warunkach.",
-      service3: "Lakierowanie",
-      desc3: "Profesjonalne lakierowanie i poprawa wyglądu pojazdu.",
-      service4: "Przygotowanie pojazdu",
-      desc4: "Dokładne czyszczenie i pielęgnacja wnętrza oraz nadwozia.",
-      service5: "Naprawy",
-      desc5: "Profesjonalne naprawy samochodów.",
-      service6: "Blacharstwo i usuwanie wgnieceń",
-      desc6: "Usuwanie wgnieceń i uszkodzeń karoserii.",
-      service7: "Naprawa szyb",
-      desc7: "Naprawa odprysków i drobnych uszkodzeń szyb samochodowych.",
-      service8: "Opinie powypadkowe",
-      desc8: "Pomoc w zakresie opinii i dokumentacji szkód powypadkowych.",
-      service9: "Oferty i kosztorysy",
-      desc9: "Przejrzyste oferty i kosztorysy planowanych prac.",
-      service10: "Indywidualne doradztwo",
-      desc10: "Doradzamy indywidualnie i pomagamy znaleźć odpowiednie rozwiązanie.",
-      service11: "Wymiana opon",
-      desc11: "Wymiana opon i pomoc w zakresie ogumienia.",
-      service12: "Serwis klimatyzacji",
-      desc12: "Serwis i konserwacja klimatyzacji samochodowej.",
-      service13: "Przeglądy",
-      desc13: "Kontrola i konserwacja pojazdu.",
-      service14: "Handel sprzętem budowlanym",
-      desc14: "Kupno i sprzedaż sprzętu oraz maszyn budowlanych.",
-      aboutTitle: 'O <span>EZT GmbH Exporthandel</span>',
-      aboutText1: "Oferujemy szeroki zakres usług związanych z pojazdami i sprzętem budowlanym. Stawiamy na niezawodność, jakość i indywidualne doradztwo.",
-      aboutText2: "Skontaktuj się z nami. Chętnie doradzimy i ustalimy dogodny termin.",
-      point1: "Handel pojazdami",
-      point2: "Naprawy",
-      point3: "Prace blacharskie",
-      point4: "Naprawa szyb",
-      point5: "Opinie powypadkowe",
-      point6: "Kosztorysy",
-      point7: "Sprzęt budowlany",
-      point8: "Indywidualne doradztwo",
-      hoursTitle: 'Nasze <span>Godziny otwarcia</span>',
-      hoursSubtitle: "Zapraszamy do kontaktu.",
-      hoursHeading: "Godziny otwarcia",
-      weekdays: "Poniedziałek – piątek",
-      saturday: "Sobota",
-      sunday: "Niedziela",
-      byAppointment: "Po uzgodnieniu",
-      closed: "Zamknięte",
-      appointment: "Wizyty po uzgodnieniu – możliwe również w soboty.",
-      callButton: "Zadzwoń teraz",
-      contactTitle: 'Kontakt <span>i dojazd</span>',
-      contactSubtitle: "Czekamy na Twoją wiadomość.",
-      companyTitle: "Firma",
-      phoneTitle: "Telefon i komórka",
-      officePhone: "Telefon:",
-      mobilePhone: "Komórka:",
-      emailTitle: "E-mail i strona internetowa",
-      appointmentTitle: "Terminy",
-      appointmentText: "Wizyty po uzgodnieniu. Możliwe są również terminy w soboty. Zadzwoń do nas.",
-      appointmentButton: "Umów termin",
-      rights: "Wszelkie prawa zastrzeżone."
-    },
+pl: {
+navHome:"Strona główna", navServices:"Usługi", navAbout:"O nas",
+navHours:"Godziny otwarcia", navContact:"Kontakt",
+heroTag:"TWÓJ PARTNER W BRANŻY MOTORYZACYJNEJ",
+heroTitle:'EZT GmbH <span class="red">Export</span><span class="blue">handel</span>',
+heroText:"Handel pojazdami, naprawy, prace blacharskie, naprawa szyb, opinie powypadkowe i sprzęt budowlany.",
+heroButton:"Nasze usługi", contactButton:"Skontaktuj się z nami",
+callButton:"Zadzwoń teraz",
+servicesTag:"CO OFERUJEMY",
+servicesTitle:'Nasze <span>Usługi</span>',
+servicesSubtitle:"Jakość, niezawodność i indywidualne doradztwo.",
+service1:"Handel pojazdami", desc1:"Handel pojazdami i pomoc przy zakupie samochodu.",
+service2:"Kupno i sprzedaż", desc2:"Kupujemy i sprzedajemy pojazdy na uczciwych warunkach.",
+service3:"Lakierowanie", desc3:"Profesjonalne lakierowanie i poprawa wyglądu pojazdu.",
+service4:"Przygotowanie pojazdu", desc4:"Dokładne czyszczenie i pielęgnacja wnętrza oraz nadwozia.",
+service5:"Naprawy", desc5:"Profesjonalne naprawy samochodów.",
+service6:"Blacharstwo i usuwanie wgnieceń", desc6:"Usuwanie wgnieceń i uszkodzeń karoserii.",
+service7:"Naprawa szyb", desc7:"Naprawa odprysków i drobnych uszkodzeń szyb.",
+service8:"Opinie powypadkowe", desc8:"Pomoc w zakresie opinii i dokumentacji szkód powypadkowych.",
+service9:"Oferty i kosztorysy", desc9:"Przejrzyste oferty i kosztorysy planowanych prac.",
+service10:"Indywidualne doradztwo", desc10:"Doradzamy indywidualnie i pomagamy znaleźć odpowiednie rozwiązanie.",
+service11:"Wymiana opon", desc11:"Wymiana opon i pomoc w zakresie ogumienia.",
+service12:"Serwis klimatyzacji", desc12:"Serwis i konserwacja klimatyzacji samochodowej.",
+service13:"Przeglądy", desc13:"Kontrola i konserwacja pojazdu.",
+service14:"Handel sprzętem budowlanym", desc14:"Kupno i sprzedaż sprzętu oraz maszyn budowlanych.",
+aboutTag:"POZNAJ NAS",
+aboutTitle:'O <span>EZT GmbH Exporthandel</span>',
+aboutText1:"Oferujemy szeroki zakres usług związanych z pojazdami i sprzętem budowlanym. Stawiamy na niezawodność, jakość i indywidualne doradztwo.",
+aboutText2:"Skontaktuj się z nami. Chętnie doradzimy i ustalimy dogodny termin.",
+point1:"Handel pojazdami", point2:"Naprawy", point3:"Prace blacharskie",
+point4:"Naprawa szyb", point5:"Opinie powypadkowe",
+point6:"Kosztorysy", point7:"Sprzęt budowlany",
+point8:"Indywidualne doradztwo",
+hoursTag:"JESTEŚMY DO TWOJEJ DYSPOZYCJI",
+hoursTitle:'Nasze <span>Godziny otwarcia</span>',
+hoursSubtitle:"Zapraszamy do odwiedzin.",
+hoursHeading:"Godziny otwarcia",
+weekdays:"Poniedziałek – piątek", saturday:"Sobota", sunday:"Niedziela",
+byAppointment:"Po uzgodnieniu", closed:"Zamknięte",
+appointment:"Wizyty po uzgodnieniu – możliwe również w soboty.",
+contactTag:"ZAPRASZAMY DO KONTAKTU",
+contactTitle:'Kontakt <span>i dojazd</span>',
+contactSubtitle:"Skontaktuj się z nami.",
+companyTitle:"Firma", phoneTitle:"Telefon i komórka",
+officePhone:"Telefon:", mobilePhone:"Komórka:",
+emailTitle:"E-mail i strona internetowa", appointmentTitle:"Terminy",
+appointmentText:"Wizyty po uzgodnieniu. Możliwe są również terminy w soboty. Zadzwoń do nas.",
+appointmentButton:"Umów termin",
+rights:"Wszelkie prawa zastrzeżone."
+},
 
-    ru: {
-      navHome: "Главная",
-      navServices: "Услуги",
-      navAbout: "О нас",
-      navHours: "Часы работы",
-      navContact: "Контакты",
-      heroTitle: 'EZT GmbH <span>Exporthandel</span>',
-      heroText: "Ваш надёжный партнёр в торговле автомобилями, ремонте, кузовных работах, оценке ущерба после ДТП и строительной технике.",
-      heroButton: "Наши услуги",
-      contactButton: "Связаться с нами",
-      servicesTitle: 'Наши <span>Услуги</span>',
-      servicesSubtitle: "Всё в одном месте – надёжно и профессионально.",
-      service1: "Торговля автомобилями",
-      desc1: "Продажа автомобилей и помощь при покупке.",
-      service2: "Покупка и продажа",
-      desc2: "Покупаем и продаём автомобили на справедливых условиях.",
-      service3: "Покраска",
-      desc3: "Профессиональные покрасочные работы и улучшение внешнего вида автомобиля.",
-      service4: "Уход за автомобилем",
-      desc4: "Тщательная чистка и уход за салоном и кузовом.",
-      service5: "Ремонт",
-      desc5: "Профессиональный ремонт автомобилей.",
-      service6: "Кузовной ремонт и удаление вмятин",
-      desc6: "Устранение вмятин и повреждений кузова.",
-      service7: "Ремонт стёкол",
-      desc7: "Ремонт сколов и небольших повреждений автомобильных стёкол.",
-      service8: "Оценка ущерба после ДТП",
-      desc8: "Помощь с оценкой и документированием повреждений после аварии.",
-      service9: "Предложения и сметы",
-      desc9: "Понятные предложения и предварительные расчёты стоимости работ.",
-      service10: "Персональная консультация",
-      desc10: "Индивидуально проконсультируем и поможем найти подходящее решение.",
-      service11: "Замена шин",
-      desc11: "Замена шин и помощь по вопросам автомобильных шин.",
-      service12: "Обслуживание кондиционера",
-      desc12: "Обслуживание и уход за автомобильным кондиционером.",
-      service13: "Технический осмотр",
-      desc13: "Проверка и техническое обслуживание автомобиля.",
-      service14: "Торговля строительной техникой",
-      desc14: "Покупка и продажа строительного оборудования и машин.",
-      aboutTitle: 'О компании <span>EZT GmbH Exporthandel</span>',
-      aboutText1: "Мы предлагаем широкий спектр услуг для автомобилей и строительной техники. Для нас важны надёжность, качество и индивидуальный подход.",
-      aboutText2: "Свяжитесь с нами. Мы с удовольствием проконсультируем вас и согласуем удобное время.",
-      point1: "Торговля автомобилями",
-      point2: "Ремонт",
-      point3: "Кузовные работы",
-      point4: "Ремонт стёкол",
-      point5: "Оценка ущерба",
-      point6: "Расчёт стоимости",
-      point7: "Строительная техника",
-      point8: "Личная консультация",
-      hoursTitle: 'Наши <span>Часы работы</span>',
-      hoursSubtitle: "Будем рады вашему обращению.",
-      hoursHeading: "Часы работы",
-      weekdays: "Понедельник – пятница",
-      saturday: "Суббота",
-      sunday: "Воскресенье",
-      byAppointment: "По договорённости",
-      closed: "Закрыто",
-      appointment: "Приём по предварительной договорённости – также по субботам.",
-      callButton: "Позвонить",
-      contactTitle: 'Контакты <span>и адрес</span>',
-      contactSubtitle: "Будем рады вашему обращению.",
-      companyTitle: "Компания",
-      phoneTitle: "Телефон и мобильный",
-      officePhone: "Телефон:",
-      mobilePhone: "Мобильный:",
-      emailTitle: "Электронная почта и сайт",
-      appointmentTitle: "Запись на приём",
-      appointmentText: "Приём по предварительной договорённости. Возможна запись и на субботу. Просто позвоните нам.",
-      appointmentButton: "Записаться",
-      rights: "Все права защищены."
+ru: {
+navHome:"Главная", navServices:"Услуги", navAbout:"О нас",
+navHours:"Часы работы", navContact:"Контакты",
+heroTag:"ВАШ ПАРТНЁР В АВТОМОБИЛЬНОЙ СФЕРЕ",
+heroTitle:'EZT GmbH <span class="red">Export</span><span class="blue">handel</span>',
+heroText:"Торговля автомобилями, ремонт, кузовные работы, ремонт стёкол, оценка ущерба после ДТП и строительная техника.",
+heroButton:"Наши услуги", contactButton:"Связаться с нами",
+callButton:"Позвонить",
+servicesTag:"ЧТО МЫ ПРЕДЛАГАЕМ",
+servicesTitle:'Наши <span>Услуги</span>',
+servicesSubtitle:"Качество, надёжность и индивидуальный подход.",
+service1:"Торговля автомобилями", desc1:"Продажа автомобилей и помощь при покупке.",
+service2:"Покупка и продажа", desc2:"Покупаем и продаём автомобили на справедливых условиях.",
+service3:"Покраска", desc3:"Профессиональные покрасочные работы.",
+service4:"Уход за автомобилем", desc4:"Тщательная чистка и уход за салоном и кузовом.",
+service5:"Ремонт", desc5:"Профессиональный ремонт автомобилей.",
+service6:"Кузовной ремонт и удаление вмятин", desc6:"Устранение вмятин и повреждений кузова.",
+service7:"Ремонт стёкол", desc7:"Ремонт сколов и небольших повреждений стёкол.",
+service8:"Оценка ущерба после ДТП", desc8:"Помощь с оценкой и документированием повреждений после аварии.",
+service9:"Предложения и сметы", desc9:"Понятные предложения и предварительные расчёты стоимости работ.",
+service10:"Персональная консультация", desc10:"Индивидуально проконсультируем и поможем найти подходящее решение.",
+service11:"Замена шин", desc11:"Замена шин и помощь по вопросам автомобильных шин.",
+service12:"Обслуживание кондиционера", desc12:"Обслуживание и уход за автомобильным кондиционером.",
+service13:"Технический осмотр", desc13:"Проверка и техническое обслуживание автомобиля.",
+service14:"Торговля строительной техникой", desc14:"Покупка и продажа строительного оборудования и машин.",
+aboutTag:"О НАС",
+aboutTitle:'О компании <span>EZT GmbH Exporthandel</span>',
+aboutText1:"Мы предлагаем широкий спектр услуг для автомобилей и строительной техники. Для нас важны надёжность, качество и индивидуальный подход.",
+aboutText2:"Свяжитесь с нами. Мы с удовольствием проконсультируем вас и согласуем удобное время.",
+point1:"Торговля автомобилями", point2:"Ремонт", point3:"Кузовные работы",
+point4:"Ремонт стёкол", point5:"Оценка ущерба",
+point6:"Расчёт стоимости", point7:"Строительная техника",
+point8:"Личная консультация",
+hoursTag:"МЫ ВСЕГДА РАДЫ ВАМ",
+hoursTitle:'Наши <span>Часы работы</span>',
+hoursSubtitle:"Будем рады вашему визиту.",
+hoursHeading:"Часы работы",
+weekdays:"Понедельник – пятница", saturday:"Суббота", sunday:"Воскресенье",
+byAppointment:"По договорённости", closed:"Закрыто",
+appointment:"Приём по предварительной договорённости – также по субботам.",
+contactTag:"БУДЕМ РАДЫ ВАШЕМУ ОБРАЩЕНИЮ",
+contactTitle:'Контакты <span>и адрес</span>',
+contactSubtitle:"Свяжитесь с нами.",
+companyTitle:"Компания", phoneTitle:"Телефон и мобильный",
+officePhone:"Телефон:", mobilePhone:"Мобильный:",
+emailTitle:"Электронная почта и сайт", appointmentTitle:"Запись на приём",
+appointmentText:"Приём по предварительной договорённости. Возможна запись и на субботу. Просто позвоните нам.",
+appointmentButton:"Записаться",
+rights:"Все права защищены."
+}
+};
+
+function setLanguage(language) {
+  const dictionary = translations[language] || translations.de;
+
+  document.documentElement.lang = language;
+
+  document.querySelectorAll("[data-t]").forEach(element => {
+    const key = element.getAttribute("data-t");
+
+    if (dictionary[key] !== undefined) {
+      element.innerHTML = dictionary[key];
     }
-  };
-
-  function setLanguage(language) {
-    const dictionary = translations[language] || translations.de;
-
-    document.documentElement.lang = language;
-
-    document.querySelectorAll("[data-t]").forEach(element => {
-      const key = element.getAttribute("data-t");
-
-      if (dictionary[key]) {
-        element.innerHTML = dictionary[key];
-      }
-    });
-
-    document.getElementById("language").value = language;
-    localStorage.setItem("ezt-language", language);
-  }
-
-  document.getElementById("language").addEventListener("change", function () {
-    setLanguage(this.value);
   });
 
-  const savedLanguage = localStorage.getItem("ezt-language") || "de";
-  setLanguage(savedLanguage);
+  document.getElementById("language").value = language;
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  try {
+    localStorage.setItem("ezt-language", language);
+  } catch (error) {
+    // Die Sprache funktioniert auch ohne gespeicherten Browserwert.
+  }
+}
+
+document.getElementById("language").addEventListener("change", function() {
+  setLanguage(this.value);
+});
+
+let savedLanguage = "de";
+
+try {
+  savedLanguage = localStorage.getItem("ezt-language") || "de";
+} catch (error) {}
+
+setLanguage(savedLanguage);
+
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
